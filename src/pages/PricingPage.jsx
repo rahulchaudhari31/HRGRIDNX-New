@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, ChevronDown, Download, Minus } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, Download, Minus } from 'lucide-react'
 import { Container } from '../components/Container'
+import { Button } from '../components/Button'
 import { Badge } from '../components/Badge'
 import { PageHero } from '../sections/PageHero'
 import { Reveal } from '../components/Reveal'
@@ -11,6 +12,22 @@ import { pricingPage } from '../lib/content'
 import { cn } from '../lib/cn'
 
 const easing = [0.16, 1, 0.3, 1]
+
+function CheckItem({ children, dark = false }) {
+  return (
+    <li className="flex items-start gap-2.5 text-sm">
+      <span
+        className={cn(
+          'mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full',
+          dark ? 'bg-coral text-paper' : 'bg-coral/10 text-deep',
+        )}
+      >
+        <Check className="h-2.5 w-2.5" strokeWidth={3.5} />
+      </span>
+      <span className={dark ? 'text-paper/80' : 'text-ink/70'}>{children}</span>
+    </li>
+  )
+}
 
 export function PricingPage() {
   const [open, setOpen] = useState(0)
@@ -34,6 +51,153 @@ export function PricingPage() {
                 <p className="h-full rounded-2xl border border-ink/[0.07] bg-paper/60 p-7 text-sm leading-relaxed text-ink/65">
                   {paragraph}
                 </p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* plans */}
+      <section id="plans" className="relative scroll-mt-24 py-16 md:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow={pricingPage.plansEyebrow}
+            title={
+              <>
+                {pricingPage.plansTitleA}{' '}
+                <span className="italic text-deep">{pricingPage.plansTitleB}</span>
+              </>
+            }
+            description={pricingPage.plansNote}
+          />
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:items-stretch">
+            {pricingPage.plans.map((plan, i) => (
+              <Reveal key={plan.name} delay={i * 0.08} className="h-full">
+                <article
+                  className={cn(
+                    'relative flex h-full flex-col overflow-hidden rounded-3xl border p-8',
+                    plan.highlight
+                      ? 'border-deep bg-deep text-paper shadow-lift lg:-my-4 lg:py-12'
+                      : 'border-ink/[0.08] bg-paper/70 text-ink',
+                  )}
+                >
+                  {plan.highlight ? (
+                    <>
+                      <div
+                        className="grid-lines-light absolute inset-0 opacity-40"
+                        aria-hidden="true"
+                      />
+                      <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-coral/20 blur-[90px]" />
+                    </>
+                  ) : null}
+
+                  <div className="relative flex flex-1 flex-col">
+                    <span
+                      className={cn(
+                        'inline-flex w-fit items-center rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em]',
+                        plan.highlight ? 'bg-coral text-paper' : 'bg-mint text-deep',
+                      )}
+                    >
+                      {plan.badge}
+                    </span>
+
+                    <h3 className="mt-4 font-display text-3xl">{plan.name}</h3>
+                    <p
+                      className={cn(
+                        'mt-1 text-sm font-medium',
+                        plan.highlight ? 'text-coral' : 'text-deep',
+                      )}
+                    >
+                      {plan.tagline}
+                    </p>
+
+                    <div className="mt-5 flex items-end gap-1.5">
+                      <span className="font-display text-5xl">{plan.price}</span>
+                      <span
+                        className={cn(
+                          'pb-1.5 text-sm',
+                          plan.highlight ? 'text-paper/60' : 'text-ink/50',
+                        )}
+                      >
+                        {plan.unit}
+                      </span>
+                    </div>
+
+                    <p
+                      className={cn(
+                        'mt-4 text-sm leading-relaxed',
+                        plan.highlight ? 'text-paper/70' : 'text-ink/60',
+                      )}
+                    >
+                      {plan.description}
+                    </p>
+
+                    <div
+                      className={cn(
+                        'my-6 h-px',
+                        plan.highlight ? 'bg-paper/15' : 'bg-ink/[0.07]',
+                      )}
+                      aria-hidden="true"
+                    />
+
+                    {plan.includeLead ? (
+                      <p
+                        className={cn(
+                          'mb-3 text-[10px] font-semibold uppercase tracking-[0.18em]',
+                          plan.highlight ? 'text-paper/50' : 'text-ink/40',
+                        )}
+                      >
+                        {plan.includeLead}
+                      </p>
+                    ) : null}
+
+                    <ul className="flex flex-col gap-2.5">
+                      {plan.features.map((feature) => (
+                        <CheckItem key={feature} dark={plan.highlight}>
+                          {feature}
+                        </CheckItem>
+                      ))}
+                    </ul>
+
+                    <div className="mt-auto pt-6">
+                      <div
+                        className={cn(
+                          'rounded-xl border p-4',
+                          plan.highlight
+                            ? 'border-paper/15 bg-paper/[0.06]'
+                            : 'border-ink/[0.07] bg-paper/70',
+                        )}
+                      >
+                        <p
+                          className={cn(
+                            'text-[10px] font-semibold uppercase tracking-[0.18em]',
+                            plan.highlight ? 'text-coral' : 'text-deep',
+                          )}
+                        >
+                          Ideal for
+                        </p>
+                        <p
+                          className={cn(
+                            'mt-1.5 text-xs leading-relaxed',
+                            plan.highlight ? 'text-paper/70' : 'text-ink/60',
+                          )}
+                        >
+                          {plan.idealFor}
+                        </p>
+                      </div>
+
+                      <Button
+                        to="/contact"
+                        variant={plan.highlight ? 'primary' : 'outline'}
+                        className="mt-5 w-full"
+                      >
+                        {plan.cta}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>
