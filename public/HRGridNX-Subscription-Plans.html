@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HRGridNX — Subscription Plans &amp; Service Packages</title>
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --ink: #0e1116;
+    --deep: #0f3d2e;
+    --mint: #ddefe6;
+    --coral: #ff6b4a;
+    --line: rgba(14, 17, 22, 0.1);
+    --muted: rgba(14, 17, 22, 0.62);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.02em; line-height: 1.12; }
+
+  header.hero {
+    background: var(--deep);
+    color: var(--paper);
+    padding: 64px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    right: -120px; top: -120px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: rgba(255, 107, 74, 0.18);
+    filter: blur(90px);
+  }
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 6px 14px;
+    border: 1px solid rgba(247, 245, 240, 0.2);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  header.hero h1 { font-size: 44px; margin: 0 0 20px; max-width: 780px; }
+  header.hero p { color: rgba(247, 245, 240, 0.76); max-width: 760px; margin: 0 0 14px; font-size: 16px; }
+  .brand { font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--coral); font-weight: 700; margin-bottom: 22px; }
+
+  main { padding: 56px 0 24px; }
+  section { padding: 26px 0 42px; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  section > h2 { font-size: 34px; margin: 0 0 10px; }
+  section > .section-lede { color: var(--muted); max-width: 760px; margin: 0 0 28px; font-size: 15px; }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .plan {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    padding: 26px 24px;
+  }
+  .plan.featured { background: var(--deep); border-color: var(--deep); color: var(--paper); }
+  .plan .tag {
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--deep);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .plan.featured .tag { background: var(--coral); color: var(--paper); }
+  .plan h3 { font-size: 26px; margin: 14px 0 4px; }
+  .plan .tagline { font-size: 13px; font-weight: 600; color: var(--deep); margin: 0 0 14px; }
+  .plan.featured .tagline { color: var(--coral); }
+  .plan .price { font-family: Georgia, serif; font-size: 40px; line-height: 1; }
+  .plan .price span { font-family: inherit; font-size: 12px; font-weight: 500; opacity: 0.6; margin-left: 4px; }
+  .plan .desc { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .plan.featured .desc { color: rgba(247, 245, 240, 0.72); }
+  .plan .lead { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 18px 0 10px; }
+  .plan ul.checks { margin: 18px 0 0; }
+  .plan.featured ul.checks li { color: rgba(247, 245, 240, 0.86); }
+  .plan.featured ul.checks li::before { background: rgba(255, 107, 74, 0.25); color: var(--coral); }
+  .plan .ideal {
+    margin-top: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(247, 245, 240, 0.7);
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 22px;
+  }
+  .plan.featured .ideal { border-color: rgba(247, 245, 240, 0.16); background: rgba(247, 245, 240, 0.06); color: rgba(247, 245, 240, 0.72); }
+  .plan .ideal strong { display: block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
+  .plan.featured .ideal strong { color: var(--coral); }
+
+  ul.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  ul.checks li { position: relative; padding-left: 24px; font-size: 13px; color: rgba(14, 17, 22, 0.72); }
+  ul.checks li::before {
+    content: "\2713";
+    position: absolute; left: 0; top: 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    background: rgba(255, 107, 74, 0.12);
+    color: var(--deep);
+    font-size: 10px; font-weight: 700;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .module {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    padding: 22px 22px 24px;
+  }
+  .module .index { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .module h3 { font-size: 21px; margin: 4px 0 8px; }
+  .module p { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .module ul.checks { padding-top: 16px; border-top: 1px solid var(--line); grid-template-columns: repeat(2, 1fr); }
+
+  table.glance {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+  }
+  table.glance th {
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    background: rgba(247, 245, 240, 0.7);
+  }
+  table.glance td {
+    padding: 16px 18px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    color: rgba(14, 17, 22, 0.72);
+  }
+  table.glance tr:last-child td { border-bottom: 0; }
+  table.glance tr.highlight td { background: var(--deep); color: var(--paper); }
+  table.glance tr.highlight td strong { color: var(--paper); }
+  table.glance td:first-child { white-space: nowrap; }
+  .glance-note {
+    margin: 16px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer { background: var(--ink); color: var(--paper); padding: 40px 0; margin-top: 20px; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  footer .statement { font-family: Georgia, serif; font-size: 22px; margin: 0; }
+  footer .sig { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coral); }
+
+  @media (max-width: 860px) {
+    .plans { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .module ul.checks { grid-template-columns: 1fr; }
+    header.hero h1 { font-size: 34px; }
+    section > h2 { font-size: 27px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    header.hero { background: #fff; color: var(--ink); padding: 24px 0; }
+    header.hero p { color: var(--ink); }
+    .brand { color: var(--deep); }
+    .plan.featured { background: #fff; color: var(--ink); border-color: var(--line); }
+    .plan.featured .tag { background: var(--mint); color: var(--deep); }
+    .plan.featured .tagline { color: var(--deep); }
+    .plan.featured .desc, .plan.featured ul.checks li, .plan.featured .ideal { color: var(--ink); }
+    footer { background: #fff; color: var(--ink); }
+    section, .plan, .module { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">HRGridNX</div>
+      <p class="eyebrow">Subscription Plans &amp; Service Packages</p>
+      <h1>Smarter HR Management. Connected Teams. One Platform.</h1>
+      <p>HRGridNX is a comprehensive Human Resource Management System (HRMS) designed to simplify everyday HR operations, improve workforce visibility and connect employees, managers and HR teams through a single platform.</p>
+      <p>Built around organisational hierarchy and role-based permissions, HRGridNX provides the right information and tools to the right people — whether they are managing the organisation, leading a department, supervising a team, managing employee records or handling company assets.</p>
+      <p>With a flexible subscription model, businesses can choose the level of service that best suits their requirements, while accessing the complete HRGridNX software.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>1. Choose Your HRGridNX Plan</h2>
+      <div class="plans">
+        <article class="plan">
+          <span class="tag">Complete software</span>
+          <h3>Essential</h3>
+          <p class="tagline">Complete HRGridNX software access</p>
+          <div class="price">£11<span>per employee / month</span></div>
+          <p class="desc">A complete HR management solution for businesses looking to manage their workforce, HR processes and employee information through one centralised platform.</p>
+          <p class="lead">Included</p>
+          <ul class="checks">
+            <li>Full access to all HRGridNX software modules</li>
+            <li>Access to all six role-based dashboards</li>
+            <li>Employee management and employee profiles</li>
+            <li>Attendance, timesheets, leave and absence</li>
+            <li>Document management, approvals and policies</li>
+            <li>Visa, nationality, onboarding and exit</li>
+            <li>Performance, letters, expenses and asset management</li>
+            <li>Employee self-service portal</li>
+            <li>Role-based access and permissions</li>
+            <li>Department and team management</li>
+            <li>Dashboard reporting and workforce visibility</li>
+            <li>System notifications, reminders and alerts</li>
+          </ul>
+          <div class="ideal"><strong>Ideal for</strong>Businesses looking for a complete HR software solution to manage their HR operations digitally.</div>
+        </article>
+
+        <article class="plan">
+          <span class="tag">Software + support</span>
+          <h3>Professional</h3>
+          <p class="tagline">Complete software + technical support</p>
+          <div class="price">£13.50<span>per employee / month</span></div>
+          <p class="desc">Everything included in the Essential plan, with additional technical support to help your business resolve software-related issues and maintain a smooth experience using HRGridNX.</p>
+          <p class="lead">Everything in Essential, plus:</p>
+          <ul class="checks">
+            <li>Technical assistance for software-related issues</li>
+            <li>Support with troubleshooting</li>
+            <li>Assistance with system access and usage</li>
+            <li>Guidance when encountering technical difficulties</li>
+            <li>Help with reporting and resolving software issues</li>
+            <li>Technical support for users experiencing difficulties</li>
+          </ul>
+          <div class="ideal"><strong>Ideal for</strong>Businesses that want complete HR software access along with technical assistance when they need it.</div>
+        </article>
+
+        <article class="plan featured">
+          <span class="tag">Most complete</span>
+          <h3>Premium</h3>
+          <p class="tagline">Software + support + onboarding + HR Admin support</p>
+          <div class="price">£15<span>per employee / month</span></div>
+          <p class="desc">The most comprehensive HRGridNX package, combining complete software access, technical assistance, onboarding support and dedicated HR administrative assistance.</p>
+          <p class="lead">Everything in Professional, plus:</p>
+          <ul class="checks">
+            <li>Onboarding assistance for your organisation</li>
+            <li>Guidance during initial setup and implementation</li>
+            <li>Support with introducing HRGridNX to your team</li>
+            <li>Assistance helping employees understand the system</li>
+            <li>Support with onboarding processes and workflows</li>
+            <li>Dedicated HR Admin support</li>
+            <li>Assistance with day-to-day HR admin queries</li>
+            <li>Guidance on using HR processes and modules</li>
+          </ul>
+          <div class="ideal"><strong>Ideal for</strong>Businesses that want more than software — an additional layer of guidance and administrative assistance to get the most from HRGridNX.</div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. What Is Included in HRGridNX?</h2>
+      <p class="section-lede">All subscription plans include access to the complete HRGridNX platform.</p>
+      <div class="grid">
+        <article class="module">
+          <div class="index">Module 01</div>
+          <h3>Employee Management</h3>
+          <p>Manage employee information centrally, with access to employee records, profiles, departments, reporting relationships and employment information.</p>
+          <ul class="checks">
+            <li>Centralised employee directory</li>
+            <li>Employee profiles</li>
+            <li>Personal information</li>
+            <li>Employment information</li>
+            <li>Job titles and grades</li>
+            <li>Department and team allocation</li>
+            <li>Reporting structure</li>
+            <li>Employee status tracking</li>
+            <li>Employee document records</li>
+            <li>Employee self-service access</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 02</div>
+          <h3>Attendance &amp; Timesheet Management</h3>
+          <p>Manage employee working hours, attendance records and timesheets from one central location.</p>
+          <ul class="checks">
+            <li>Attendance calendar</li>
+            <li>Clock-in and clock-out records</li>
+            <li>Working hours tracking</li>
+            <li>Late attendance tracking</li>
+            <li>Missing clock-out records</li>
+            <li>Timesheet management</li>
+            <li>Attendance regularisation requests</li>
+            <li>Approval workflows</li>
+            <li>Attendance records and history</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 03</div>
+          <h3>Leave &amp; Absence Management</h3>
+          <p>Simplify leave administration and provide employees with visibility of their leave balances and requests.</p>
+          <ul class="checks">
+            <li>Annual leave</li>
+            <li>Sick leave</li>
+            <li>Casual leave</li>
+            <li>Unpaid leave</li>
+            <li>Other configured leave categories</li>
+            <li>Leave balances</li>
+            <li>Leave history</li>
+            <li>Leave applications</li>
+            <li>Leave approvals and rejections</li>
+            <li>Leave calendar</li>
+            <li>Leave-related notifications</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 04</div>
+          <h3>Documents &amp; Approvals</h3>
+          <p>Keep employee documents organised and manage document submission, review and approval processes.</p>
+          <ul class="checks">
+            <li>Employee document storage</li>
+            <li>Document upload</li>
+            <li>Document review</li>
+            <li>Document approvals</li>
+            <li>Document status tracking</li>
+            <li>Mandatory document tracking</li>
+            <li>Document history and version tracking</li>
+            <li>Approval workflows</li>
+            <li>Employee document access</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 05</div>
+          <h3>Visa &amp; Nationality Management</h3>
+          <p>Manage employee nationality and immigration-related records, with visibility of important dates and expiry alerts.</p>
+          <ul class="checks">
+            <li>Nationality information</li>
+            <li>Country of residence</li>
+            <li>Passport details</li>
+            <li>Visa information</li>
+            <li>Passport expiry tracking</li>
+            <li>Visa expiry tracking</li>
+            <li>Expiry reminders and alerts</li>
+            <li>Employee immigration document records</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 06</div>
+          <h3>Onboarding Management</h3>
+          <p>Manage the onboarding process for new employees and coordinate tasks across relevant departments.</p>
+          <ul class="checks">
+            <li>New employee onboarding</li>
+            <li>Onboarding checklists</li>
+            <li>Pre-onboarding activities</li>
+            <li>Required document collection</li>
+            <li>Employee acknowledgements</li>
+            <li>Induction activities</li>
+            <li>Task tracking</li>
+            <li>Onboarding progress monitoring</li>
+            <li>Departmental onboarding coordination</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 07</div>
+          <h3>Exit Management</h3>
+          <p>Manage employee exits through an organised process, helping HR and relevant departments coordinate exit-related activities.</p>
+          <ul class="checks">
+            <li>Employee exit process</li>
+            <li>Exit task tracking</li>
+            <li>Departmental coordination</li>
+            <li>Asset return tracking</li>
+            <li>Exit documentation</li>
+            <li>Employee status updates</li>
+            <li>Exit-related records</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 08</div>
+          <h3>Performance Management</h3>
+          <p>Manage employee performance and development through structured performance information.</p>
+          <ul class="checks">
+            <li>Performance reviews</li>
+            <li>Yearly ratings</li>
+            <li>Potential ratings</li>
+            <li>Manager comments</li>
+            <li>Employee comments</li>
+            <li>Goals and objectives</li>
+            <li>Goal progress tracking</li>
+            <li>Performance history</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 09</div>
+          <h3>Policies Management</h3>
+          <p>Maintain company policies centrally and provide employees with access to relevant policy information.</p>
+          <ul class="checks">
+            <li>Central policy library</li>
+            <li>Policy access for employees</li>
+            <li>Policy management</li>
+            <li>Policy acknowledgements</li>
+            <li>Policy visibility controls</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 10</div>
+          <h3>Letters &amp; Templates</h3>
+          <p>Create and manage HR letters using organised templates.</p>
+          <ul class="checks">
+            <li>HR letter templates</li>
+            <li>Document templates</li>
+            <li>Employee-specific letters</li>
+            <li>Template management</li>
+            <li>Centralised access to letters and documents</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 11</div>
+          <h3>Expenses Management</h3>
+          <p>Manage employee expenses and related records through the HRGridNX platform.</p>
+          <ul class="checks">
+            <li>Expense submission</li>
+            <li>Expense records</li>
+            <li>Expense tracking</li>
+            <li>Expense review</li>
+            <li>Expense approvals</li>
+            <li>Employee expense visibility</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 12</div>
+          <h3>Asset Management</h3>
+          <p>Manage company assets assigned to employees and maintain visibility of asset allocation and status.</p>
+          <ul class="checks">
+            <li>Asset records</li>
+            <li>Asset ID tracking</li>
+            <li>Asset type</li>
+            <li>Asset allocation</li>
+            <li>Asset condition</li>
+            <li>Serial number records</li>
+            <li>Issued date</li>
+            <li>Return date</li>
+            <li>Asset status</li>
+            <li>Issued, returned and lost asset tracking</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Module 13</div>
+          <h3>Settings, Permissions &amp; System Administration</h3>
+          <p>Configure HRGridNX according to your organisational structure and internal processes.</p>
+          <ul class="checks">
+            <li>User roles</li>
+            <li>Role-based permissions</li>
+            <li>Module visibility controls</li>
+            <li>Sensitive data permissions</li>
+            <li>Department and organisational settings</li>
+            <li>Company information</li>
+            <li>Calendar configuration</li>
+            <li>Default policies</li>
+            <li>Access control</li>
+            <li>Permission management</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Six Role-Based Dashboards</h2>
+      <p class="section-lede">HRGridNX is designed around the organisational hierarchy of a business. Each dashboard provides access to the information, functions and approvals relevant to the user's role.</p>
+      <div class="grid">
+        <article class="module">
+          <div class="index">Dashboard 01</div>
+          <h3>Admin Dashboard</h3>
+          <p>The central control and management dashboard for authorised administrators. Designed to provide organisation-wide visibility and control over the HRGridNX platform.</p>
+          <ul class="checks">
+            <li>Organisation-wide employee overview</li>
+            <li>Employee statistics</li>
+            <li>Employee status monitoring</li>
+            <li>Department and team visibility</li>
+            <li>Pending approvals</li>
+            <li>HR alerts and notifications</li>
+            <li>Upcoming visa and passport expiry alerts</li>
+            <li>New joiner and exit information</li>
+            <li>Birthday and work anniversary reminders</li>
+            <li>Company announcements</li>
+            <li>Calendar visibility</li>
+            <li>Access to HR modules</li>
+            <li>System configuration</li>
+            <li>User roles and permissions</li>
+            <li>Module visibility controls</li>
+            <li>System settings</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Dashboard 02</div>
+          <h3>HR Dashboard</h3>
+          <p>Designed for HR professionals to manage employee records and day-to-day HR activities.</p>
+          <ul class="checks">
+            <li>Employee information management</li>
+            <li>Employee directory</li>
+            <li>Employee profiles</li>
+            <li>Attendance monitoring</li>
+            <li>Timesheet management</li>
+            <li>Leave management</li>
+            <li>Document management</li>
+            <li>Document approvals</li>
+            <li>Visa and nationality tracking</li>
+            <li>Onboarding management</li>
+            <li>Exit management</li>
+            <li>Performance management</li>
+            <li>HR letters and templates</li>
+            <li>Policies</li>
+            <li>Expense records</li>
+            <li>HR-related alerts and pending actions</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Dashboard 03</div>
+          <h3>Department Head Dashboard</h3>
+          <p>Designed to provide department leadership with visibility over their department and workforce. Access is restricted according to organisational structure and permissions.</p>
+          <ul class="checks">
+            <li>Department employee overview</li>
+            <li>Team and employee visibility</li>
+            <li>Department-level attendance information</li>
+            <li>Leave visibility</li>
+            <li>Relevant approval workflows</li>
+            <li>Employee status visibility</li>
+            <li>Performance information</li>
+            <li>Department-related notifications</li>
+            <li>Team information and reporting visibility</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Dashboard 04</div>
+          <h3>Department Team Lead Dashboard</h3>
+          <p>Designed for team leaders who manage day-to-day team activities and require visibility over their direct team.</p>
+          <ul class="checks">
+            <li>Team overview</li>
+            <li>Direct reporting employee visibility</li>
+            <li>Team attendance information</li>
+            <li>Timesheet visibility</li>
+            <li>Leave information</li>
+            <li>Relevant approvals</li>
+            <li>Team performance information</li>
+            <li>Employee-related actions permitted by role</li>
+            <li>Team notifications and pending activities</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Dashboard 05</div>
+          <h3>Employee Dashboard</h3>
+          <p>A self-service dashboard allowing employees to access and manage their own information.</p>
+          <ul class="checks">
+            <li>Personal employee profile</li>
+            <li>Personal information</li>
+            <li>Employment information</li>
+            <li>Attendance and timesheets</li>
+            <li>Leave balances</li>
+            <li>Leave applications</li>
+            <li>Leave history</li>
+            <li>Documents</li>
+            <li>Document uploads</li>
+            <li>Visa and nationality information</li>
+            <li>Assets assigned to the employee</li>
+            <li>Expense records</li>
+            <li>Performance information</li>
+            <li>Goals and progress</li>
+            <li>Policies</li>
+            <li>Onboarding information</li>
+            <li>Personal notifications and reminders</li>
+          </ul>
+        </article>
+
+        <article class="module">
+          <div class="index">Dashboard 06</div>
+          <h3>Assets Department Head Dashboard</h3>
+          <p>Designed for asset management teams responsible for company equipment and employee asset allocation.</p>
+          <ul class="checks">
+            <li>Asset inventory visibility</li>
+            <li>Asset allocation tracking</li>
+            <li>Employee asset records</li>
+            <li>Asset ID management</li>
+            <li>Asset type management</li>
+            <li>Asset condition tracking</li>
+            <li>Serial number tracking</li>
+            <li>Issued asset records</li>
+            <li>Return tracking</li>
+            <li>Asset status monitoring</li>
+            <li>Lost asset records</li>
+            <li>Asset-related onboarding activities</li>
+            <li>Asset return coordination during employee exits</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>4. Pricing at a Glance</h2>
+      <p class="section-lede">The essentials, side by side.</p>
+      <table class="glance">
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Monthly price per employee</th>
+            <th>Included service</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Essential</strong></td>
+            <td>£11</td>
+            <td>Complete HRGridNX software</td>
+          </tr>
+          <tr>
+            <td><strong>Professional</strong></td>
+            <td>£13.50</td>
+            <td>Complete software + technical support</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Premium</strong></td>
+            <td>£15</td>
+            <td>Complete software + technical support + onboarding + dedicated HR Admin support</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="glance-note">All plans are priced per employee, per month.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="statement">One platform. Six role-based dashboards. A connected workforce.</p>
+      <span class="sig">HRGridNX — HR Management, Connected.</span>
+    </div>
+  </footer>
+</body>
+</html>
